@@ -26,10 +26,10 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/jquery-4.1.0.min.js"></script>
   <script src="js/jquery.i18n.properties.min.js"></script>
   <script src="js/bootstrap.bundle.min.js"></script>
-  <script src="js/handlebars.min-v4.7.7.js"></script>
+  <script src="js/handlebars.min-v4.7.10.js"></script>
   <script src="js/deck.js"></script>
   <script src="js/hand.js"></script>
   <script src="js/app.js"></script>
@@ -39,10 +39,10 @@
   <script id="cards-template" type="text/x-handlebars-template">
     {{#each types}}
     <div class="card">
-      <div class="card-header" role="tab" id="{{@key}}-header" data-toggle="collapse" data-target="#{{@key}}" data-parent="#cards" href="#{{@key}}" aria-expanded="false" aria-controls="{{@key}}">
+      <div class="card-header" role="tab" id="{{@key}}-header" data-bs-toggle="collapse" data-bs-target="#{{@key}}" data-bs-parent="#cards" href="#{{@key}}" aria-expanded="false" aria-controls="{{@key}}">
         <a>{{{i18n 'type.' @key}}}</a>
       </div>
-      <div id="{{@key}}" class="collapse" role="tabpanel" data-parent="#cards" aria-labelledby="{{@key}}-header">
+      <div id="{{@key}}" class="collapse" role="tabpanel" data-bs-parent="#cards" aria-labelledby="{{@key}}-header">
         <ul class="list-group">
           {{#each this}}
           <li class="list-group-item {{@../key}}" onclick="addToView('{{id}}')">{{{i18n id '.name'}}}</li>
@@ -69,7 +69,7 @@
           {{#if magic}}
           *
           {{/if}}
-          <span class="float-right points">{{points}}</span>
+          <span class="float-end points">{{points}}</span>
         </li>
         {{#if hasTags}}
         <li class="list-group-item tags {{#if blanked}}blanked{{/if}}">
@@ -189,7 +189,7 @@
         {{#ifEquals id 'M02'}}
         <li class="list-group-item text">
             <span id="card-action-text-{{id}}"></span>
-            <span class="float-right">
+            <span class="float-end">
               <button id="borg-cube-0" type="button" class="btn btn-sm btn-primary" onclick="event.stopPropagation(); useBorgCube(0);">
                 {{#if actionData.[0]}}
                   {{{i18n actionData.[0] '.name'}}} <b>(+{{points}})</b>
@@ -217,8 +217,8 @@
         {{#if card.action}}
         <li class="list-group-item text">
             <span id="card-action-text-{{id}}"></span>
-            <button id="card-action-use-{{id}}" type="button" class="btn btn-sm btn-primary float-right" onclick="event.stopPropagation(); useCardAction('{{id}}');">{{{i18n 'button.use'}}}</button>
-            <button id="card-action-cancel-{{id}}" style="display: none;" type="button" class="btn btn-sm btn-primary float-right" onclick="event.stopPropagation(); cancelCardAction('{{id}}');">{{i18n 'button.cancel'}}</button>
+            <button id="card-action-use-{{id}}" type="button" class="btn btn-sm btn-primary float-end" onclick="event.stopPropagation(); useCardAction('{{id}}');">{{{i18n 'button.use'}}}</button>
+            <button id="card-action-cancel-{{id}}" style="display: none;" type="button" class="btn btn-sm btn-primary float-end" onclick="event.stopPropagation(); cancelCardAction('{{id}}');">{{i18n 'button.cancel'}}</button>
         </li>
         {{/if}}
       </ul>
@@ -240,7 +240,7 @@
       <div id="left">
         <div id="settings">
           <div id="language" class="dropdown">
-            <button class="btn btn btn-dark dropdown-toggle" type="button" id="language-selector" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            <button class="btn btn btn-dark dropdown-toggle" type="button" id="language-selector" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
               <img src="img/globe.png" style="height: 1rem;"></img>
               <span id="selected-language">English</span>
             </button>
@@ -250,9 +250,9 @@
             </div>
           </div>
           <div id="sound" class="btn btn-dark">
-            <div class="custom-control custom-switch">
-              <input type="checkbox" class="custom-control-input" id="sound-state" checked>
-              <label id="sound-label" class="custom-control-label" for="sound-state">Sound</label>
+            <div class="form-check form-switch">
+              <input type="checkbox" class="form-check-input" id="sound-state" checked>
+              <label id="sound-label" class="form-check-label" for="sound-state">Sound</label>
             </div>
           </div>
         </div>
