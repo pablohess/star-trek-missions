@@ -18,6 +18,8 @@ js/bootstrap.bundle.min.js
 js/handlebars.min-v4.7.10.js
 js/jquery.i18n.properties.min.js
 js/jquery-4.1.0.min.js
+js/tesseract.min.js
+js/scanner.js
 i18n/Messages.properties
 sound/clear.mp3
 sound/click.mp3
